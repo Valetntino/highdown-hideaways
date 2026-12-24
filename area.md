@@ -24,7 +24,7 @@ Sources: Highdown Gardens: find us https://highdowngardens.co.uk/your-visit/find
 
 - **Ferring beach.** About 40 min on foot or 10 min by car. Dogs are welcome all year: Arun's summer ban (1 May to 30 September) covers parts of Bognor Regis, Felpham and Littlehampton only, with a £100 fine there. The Bluebird Cafe on the beach is dog friendly, open 8am to 5pm every day. (Dogs welcome; Free)
 - **Goring and Worthing.** From 1 May to 30 September dogs are banned day and night on two stretches: at Goring between the launch ramp in line with Seafield Avenue and the ramp at Worthing Sailing Club, and at Worthing from Heene Road to Splash Point rocks. Elsewhere keep dogs under control, and on a lead on the promenade.
-- **Coffee and toilets.** Sea Lane Cafe on Goring seafront is open daily 8am to 5.30pm, with a free car park and toilets at Marine Crescent.
+- **Coffee and toilets.** Sea Lane Cafe on Goring seafront is open daily 8am to 4.30pm, last food orders 4pm, with a free car park and toilets at Marine Crescent.
 - **Safety.** No lifeguards. Coastal wardens patrol in summer; the Coastal Office is on 01903 238977.
 
 Sources: Arun District Council: 2026 dog beach ban https://www.arun.gov.uk/news-archive/annual-dog-beach-ban-comes-into-force-on-1-may-2026-10551; Adur and Worthing Councils: beaches https://www.adur-worthing.gov.uk/beaches/; The Bluebird Cafe https://thebluebirdcafeferring.co.uk/
@@ -32,7 +32,7 @@ Sources: Arun District Council: 2026 dog beach ban https://www.arun.gov.uk/news-
 ## Pubs and cafes
 
 - **The Henty Arms, Ferring Lane.** The nearest pub, 15 to 20 min on foot. Dog friendly, family friendly, car park. (Dogs welcome)
-- **The Highdown, Goring.** A Brunning & Price pub with a tea room, about 25 minutes on foot. Its website gives no dog policy, so ask. (Ask about dogs)
+- **The Highdown, Goring.** A Brunning & Price pub with a tea room, about 25 minutes on foot. Dogs on a lead are welcome in the bar and the tea room. (Dogs welcome)
 - **The Bull, Goring Street.** Chef & Brewer. Dogs welcome in parts of the pub and the garden. Book for Sunday lunch. (Dogs welcome)
 - **The World's End, Patching.** About 11 minutes by car. Dog friendly: say so when booking and they will seat you to suit. Book for Sunday lunch. (Dogs welcome)
 - **Perch on the Pier, Worthing.** Dog friendly, walk-ins welcome. Closed Monday to Wednesday. (Dogs welcome)
@@ -42,7 +42,7 @@ Sources: The Henty Arms https://www.hentyarms.com/
 
 ## Wet days and winter
 
-- **Arundel Castle.** The 2026 season runs 1 April to 1 November, closed Mondays except bank holidays and August. Assistance dogs only. 2027 dates are not out yet. (Assistance dogs only)
+- **Arundel Castle.** Closed for the winter. The 2027 season runs 25 March to 31 October, closed Mondays except bank holidays and August. Assistance dogs only. (Assistance dogs only)
 - **WWT Arundel Wetland Centre.** Open daily 10am to 4.30pm (closed Christmas Day). Adult £16.10, family £44.85 (2026 prices), free parking. Assistance dogs only. (Assistance dogs only)
 - **Worthing Museum and Art Gallery.** Wednesday to Saturday from 10am, until 8pm on Thursdays.
 - **Worthing Pier.** Free, open 6am to 10pm in fair weather, with the Pavilion Theatre at the shore end; the Dome Cinema is on Marine Parade nearby. Worthing is 10 to 15 min by car. (Free)
@@ -50,7 +50,7 @@ Sources: The Henty Arms https://www.hentyarms.com/
 ## Day trips
 
 - **Brighton.** 30 to 55 min by car.
-- **Chichester.** 25 to 45 min by car. The cathedral is open Monday to Saturday 9am to 4.30pm and Sunday 12.30pm to 3pm; a £7 donation is suggested.
+- **Chichester.** 25 to 45 min by car. The cathedral is open Monday to Saturday 9am to 4.30pm and Sunday 12.30pm to 2.30pm; a £7 donation is suggested.
 - **Arundel.** 15 to 20 min by car: the castle, the cathedral and the river path to the Black Rabbit.
 - **Trains.** Goring-by-Sea station is 30 min on foot. Southern runs it, step-free, with a ticket office in the mornings; check times on the day.
 
