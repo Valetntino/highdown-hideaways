@@ -168,6 +168,7 @@ h1 { font: 300 var(--s-hero)/1 var(--serif); letter-spacing: -.01em; }
 /* date picker (site.js): two months under the booking line on wide screens, a sheet from the bottom on phones.
    Square days with the site's 2 px corners; the chosen nights in the elderberry accent, the nights between on ground-2. */
 .book { position: relative; }
+.book .restore-note { grid-column: 1 / -1; margin: 12px 0 0; color: var(--muted); font-size: var(--t-small); }
 .js .when .shown { pointer-events: auto; background: none; border: 0; padding: 0; margin: 0; text-align: left; cursor: pointer; }
 .js .when .shown:focus-visible { outline: none; }
 .js .when input { position: absolute; inset: 0; opacity: 0; pointer-events: none; }

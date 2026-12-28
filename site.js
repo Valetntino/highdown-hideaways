@@ -184,10 +184,23 @@ if (window.fetch) fetch('nights.json', { cache: 'no-cache' }).then(function (r) 
     return '';
   }
 
-  var start = ci.value ? day(ci.value) : null, end = co.value ? day(co.value) : null;
-  var picking = 'in', hover = null, view = month(today), last = month(today, 24);
   // the owner's rules as on Airbnb (STATE.md): stays up to 31 nights, bookable up to 24 months ahead to the day
   var MAXN = 31, far = new Date(today.getFullYear() + 2, today.getMonth(), today.getDate());
+  var isoDate = /^\d{4}-\d{2}-\d{2}$/, hasAddrDates = false;
+  if (window.URLSearchParams && location.search) {
+    var qs = new URLSearchParams(location.search);
+    var qIn = qs.get('check_in') || qs.get('ci') || '', qOut = qs.get('check_out') || qs.get('co') || '';
+    hasAddrDates = isoDate.test(qIn) || isoDate.test(qOut);
+    if (isoDate.test(qIn) && isoDate.test(qOut)) {
+      var qa = day(qIn), qb = day(qOut);
+      if (iso(qa) === qIn && iso(qb) === qOut && qb > qa && qb <= far && qa >= today) {
+        ci.value = qIn; co.value = qOut;
+      }
+    }
+  }
+
+  var start = ci.value ? day(ci.value) : null, end = co.value ? day(co.value) : null;
+  var picking = 'in', hover = null, view = month(today), last = month(today, 24);
 
   // the shown date becomes the button that opens the calendar; the native input is left only to hold the value
   var trig = [ci, co].map(function (el, k) {
@@ -384,19 +397,140 @@ if (window.fetch) fetch('nights.json', { cache: 'no-cache' }).then(function (r) 
     if (!cal.hidden && !cal.contains(ev.target) && !(fld && fld.querySelector('.when'))) close(false);
   });
   try { wide.addEventListener('change', function () { if (!cal.hidden) { back.hidden = wide.matches; document.documentElement.classList.toggle('cal-lock', !wide.matches); render(); } }); } catch (err) { /* old Safari */ }
+
+  function freshDates() {
+    var limit = P ? P.per_night.stale_days * DAY : 0;
+    return N && asof && Date.now() - Date.parse(N.fetched) <= limit &&
+      Date.now() - Date.parse(asof) <= limit;
+  }
+
+  function openNights(a, b) {
+    for (var d = a; d < b; d = add(d, 1)) {
+      var night = N.nights[iso(d)];
+      if (!night || !night.open) return false;
+    }
+    return true;
+  }
+
+  // Keep the requested stay only for a return from our area guide (or Back to this page). A new tab or a fresh visit starts with a blank form.
+  var stayKey = 'hh-area-stay', pendingStay = null, guests = document.getElementById('ad');
+  var fromArea = document.referrer.split(/[?#]/)[0] === new URL('area.html', location.href).href;
+  var backNav = !!(window.performance && performance.getEntriesByType &&
+    (performance.getEntriesByType('navigation')[0] || {}).type === 'back_forward');
+  if (!hasAddrDates && (fromArea || backNav)) {
+    try { pendingStay = JSON.parse(sessionStorage.getItem(stayKey)); sessionStorage.removeItem(stayKey); }
+    catch (err) { pendingStay = null; }
+  } else if (!fromArea && !backNav) {
+    try { sessionStorage.removeItem(stayKey); } catch (err) {}
+  }
+  document.addEventListener('click', function (ev) {
+    var a = ev.target.closest('a[href]');
+    if (!a) return;
+    try { if (new URL(a.href, location.href).pathname !== new URL('area.html', location.href).pathname) return; }
+    catch (err) { return; }
+    var dog = document.getElementById('dog');
+    var arr = start ? iso(start) : ci.value, lv = end ? iso(end) : co.value;
+    try {
+      if (isoDate.test(arr) && isoDate.test(lv)) sessionStorage.setItem(stayKey, JSON.stringify(
+        { arrive: arr, leave: lv, guests: guests.value, dog: !!(dog && dog.checked) }
+      ));
+      else sessionStorage.removeItem(stayKey);
+    } catch (err) { /* the site still works when the browser blocks storage */ }
+  });
+  form.addEventListener('click', function () { pendingStay = null; });
+  guests.addEventListener('change', function () { pendingStay = null; });
+  function showRestoreNote() {
+    var old = form.querySelector('.restore-note');
+    if (old) old.remove();
+    var message = document.createElement('p');
+    message.className = 'restore-note';
+    message.setAttribute('role', 'status');
+    message.textContent = 'Please choose your dates again. We could not confirm the last ones.';
+    form.appendChild(message);
+    ci.addEventListener('change', function () { message.remove(); }, { once: true });
+  }
+  function restoreStay() {
+    if (!pendingStay || start || end || !window.HH_NIGHTS || !asof) return;
+    var saved = pendingStay;
+    pendingStay = null;
+    if (!freshDates() || !isoDate.test(saved.arrive) || !isoDate.test(saved.leave) ||
+      !Array.prototype.some.call(guests.options, function (o) { return o.value === saved.guests; })) {
+      if (backNav && (ci.value || co.value)) { ci.value = ''; co.value = ''; sync(); }
+      return;
+    }
+    var a = day(saved.arrive), b = day(saved.leave);
+    if (b > far || a < add(today, P.earliest_days_ahead) || fits(a, b) || !openNights(a, b)) {
+      if (ci.value || co.value) { ci.value = ''; co.value = ''; sync(); }
+      showRestoreNote();
+      return;
+    }
+    guests.value = saved.guests;
+    var dog = document.getElementById('dog');
+    if (dog) {
+      dog.checked = saved.dog === true;
+      dog.dispatchEvent(new Event('change', { bubbles: true }));
+    }
+    guests.dispatchEvent(new Event('change', { bubbles: true }));
+    start = a; end = b;
+    sync();
+  }
+  window.addEventListener('pageshow', function (ev) {
+    if (ev.persisted) {
+      try { sessionStorage.removeItem(stayKey); } catch (err) {}
+      if (start && end && window.fetch) {
+        Promise.all([
+          fetch('booked.json', { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }),
+          fetch('nights.json', { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; })
+        ]).then(function (res) {
+          var bj = res[0], nj = res[1];
+          if (bj && bj.booked) {
+            Object.keys(B).forEach(function (k) { delete B[k]; });
+            bj.booked.forEach(function (d) { B[d] = 1; });
+            asof = bj.fetched; rule();
+          }
+          if (nj && nj.nights && nj.fetched) {
+            window.HH_NIGHTS = nj;
+            N = nj;
+            document.dispatchEvent(new CustomEvent('hh-nights'));
+          }
+          if (!start || !end) return;
+          if (!freshDates() || fits(start, end) || !openNights(start, end)) {
+            start = end = null;
+            sync();
+            showRestoreNote();
+          } else {
+            sync();
+          }
+        });
+      }
+      return;
+    }
+    if (!hasAddrDates && !start && !end && (ci.value || co.value)) {
+      if (!pendingStay && isoDate.test(ci.value) && isoDate.test(co.value)) {
+        pendingStay = { arrive: ci.value, leave: co.value, guests: guests.value, dog: false };
+      }
+      ci.value = ''; co.value = '';
+      sync();
+      restoreStay();
+    }
+  });
+
   label(0); label(1);
   if (window.fetch) fetch('booked.json', { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (j) {
     if (!j || !j.booked) return;
     j.booked.forEach(function (d) { B[d] = 1; });
     asof = j.fetched; rule();
+    restoreStay();
     if (!cal.hidden) render();
     if (start && end) sync();  // dates already chosen (from the address or an early tap): the quote checks them again
   }).catch(function () {});
   document.addEventListener('hh-nights', function () {
     var j = window.HH_NIGHTS;
-    if (N && !(Date.parse(j.fetched) > Date.parse(N.fetched))) return;
-    N = j;
-    if (!cal.hidden) render();
+    if (!N || Date.parse(j.fetched) > Date.parse(N.fetched)) {
+      N = j;
+      if (!cal.hidden) render();
+    }
+    restoreStay();
   });
 })();
 // Direct price: the total for the chosen dates, worked out from the settings in #pricing (src/pricing.json;
@@ -689,6 +823,7 @@ if (window.fetch) fetch('nights.json', { cache: 'no-cache' }).then(function (r) 
     dog.checked = gdog.checked; dog.dispatchEvent(new Event('change', { bubbles: true })); show();
   });
   if (dog) dog.addEventListener('change', show);
+  ad.addEventListener('change', show);
   gp.querySelector('.gp-done').addEventListener('click', function () { close(true); });
   gp.addEventListener('keydown', function (ev) { if (ev.key === 'Escape') { ev.stopPropagation(); close(true); } });
   gp.addEventListener('focusout', function (ev) { var t = ev.relatedTarget; if (t && !gp.contains(t) && !f.contains(t)) close(false); });  // as the calendar
