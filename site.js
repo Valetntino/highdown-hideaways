@@ -542,7 +542,7 @@ if (window.fetch) fetch('nights.json', { cache: 'no-cache' }).then(function (r) 
       ' days before you arrive (all of it if you arrive sooner), with a ' + money(P.damage_deposit) +
       ' damage deposit we refund within 7 days of your stay.</p>' + cancelTerms() : '</p>');
     box.tabIndex = -1;
-    ['q-line', 'q-total', 'q-what', 'q-how', 'q-msg', 'q-dog', 'q-fee', 'q-air'].forEach(function (c) { parts[c] = box.querySelector('.' + c); });
+    ['q-line', 'q-total', 'q-what', 'q-how', 'q-msg', 'q-dog', 'q-fee', 'q-air', 'q-air-p'].forEach(function (c) { parts[c] = box.querySelector('.' + c); });
     parts.dog = box.querySelector('#dog'); parts.req = box.querySelector('#req'); parts.wa = box.querySelector('#req-wa');
     parts.head = box.querySelector('.q-req-h');
     box.querySelector('.q-copy').addEventListener('click', function () {
@@ -578,7 +578,9 @@ if (window.fetch) fetch('nights.json', { cache: 'no-cache' }).then(function (r) 
     if (!box) return;
     box.hidden = !(ci.value && co.value);
     if (box.hidden) return;
-    parts['q-air'].setAttribute('href', air + '?check_in=' + ci.value + '&check_out=' + co.value + '&adults=' + ad.value + '&guests=' + ad.value + (dog ? '&pets=1' : ''));
+    // Airbnb's listing currently says no pets. Restore the dated link with pets=1 if its house rules change.
+    parts['q-air-p'].hidden = dog;
+    parts['q-air'].setAttribute('href', air + '?check_in=' + ci.value + '&check_out=' + co.value + '&adults=' + ad.value + '&guests=' + ad.value);
     var q = show && !stale() ? quote(dog) : null, priced = !!(q && q.total !== undefined);
     parts['q-line'].hidden = parts['q-how'].hidden = !priced; parts['q-msg'].hidden = priced;
     if (parts['q-dog']) parts['q-dog'].hidden = !priced;
