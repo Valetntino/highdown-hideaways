@@ -1,6 +1,8 @@
 # Elderflower Lodge (Highdown Hideaways), Ferring, West Sussex
 
-A private lodge for 6 with its own hot tub. Rated 5.0 from 330+ reviews on Airbnb (Superhost and Guest favourite).
+A self-catering lodge for 6 in Ferring, near Worthing, with a private covered hot tub and fenced garden. One small dog welcome. Rated 5.0 from 340+ reviews on Airbnb (Superhost and Guest favourite).
+
+The whole self-catering lodge and fenced garden are yours, here in Ferring near Worthing. Walk up Highdown Hill from the door. Ferring beach is about 10 minutes by car. Dogs are welcome on the beach all year and at the Bluebird Cafe by the shore.
 
 ## Key facts
 
