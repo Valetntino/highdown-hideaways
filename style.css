@@ -159,8 +159,8 @@ h1 { font: 300 var(--s-hero)/1 var(--serif); letter-spacing: -.01em; }
 .btn.q-second:hover { background: var(--ink); color: var(--ground); }
 .q-air { color: var(--muted); }
 .q-alt { margin: 0; color: var(--muted); }
-@media (max-width: 699px) { .q-alt { display: none; } }  /* phones have WhatsApp and a mail app; the copy route is for computers */
 .q-copy { background: none; border: 0; padding: 0; font: inherit; color: var(--ink); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+@media (max-width: 699px) { .q-copy { min-height: 28px; } }
 .q-done { color: var(--ink); }
 .quote:focus { outline: none; }
 [tabindex="-1"]:not(a, button, input, select, textarea):focus { outline: none; }  /* a menu jump focuses its target (site.js); rings belong on controls */
