@@ -129,7 +129,7 @@
     var seen = new Map();
     var io = new IntersectionObserver(function (es) {
       es.forEach(function (x) { seen.set(x.target, x.isIntersecting); });
-      var away = [].slice.call(seen.values()).some(Boolean);
+      var away = Array.from(seen.values()).some(Boolean);
       bar.classList.toggle('away', away);
       bar.inert = away; // A bar outside the viewport must not leave a hidden keyboard stop.
       bar.setAttribute('aria-hidden', away ? 'true' : 'false');
