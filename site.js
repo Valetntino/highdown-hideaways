@@ -700,14 +700,28 @@ if (window.fetch) fetch('nights.json', { cache: 'no-cache' }).then(function (r) 
   function party(dog) { var g = +ad.value; return g + (g > 1 ? ' guests' : ' guest') + (dog ? ' and our dog' : ''); }
   // The drafted messages read as a guest would write them, not as a form (user, 30 Oct 2026: "it should have a better
   // feeling"): a greeting, the stay in a sentence, the dates set out to check, one question, and the guest's name to add.
+  // One plain sentence says how they found us, so Luca and Trina learn which places bring requests (30 Dec 2026). Only for
+  // places named here, never from the address's own text, and nothing where the source isn't known. Airbnb and the other
+  // booking sites are left out on purpose: a guest may not want to write that they came from there to book direct.
+  function found() {
+    var f = String(window.HH_FROM || '').toLowerCase().replace(/^(https?|android-app):\/\//, '').replace(/[\/?#].*$/, '').replace(/^(www|m|l|lm)\./, '');
+    var hit = [[/^(google(\.com?)?(\.[a-z]{2})?|com\.google\.android\.googlequicksearchbox)$/, 'Google'], [/^bing(\.com)?$/, 'Bing'],
+      [/^duckduckgo(\.com)?$/, 'DuckDuckGo'], [/^((\w+\.)?search\.)?yahoo(\.com)?$/, 'Yahoo'], [/^ecosia(\.org)?$/, 'Ecosia'],
+      [/^(chatgpt(\.com)?|chat\.openai\.com)$/, 'ChatGPT'], [/^(copilot(\.com)?|copilot\.microsoft\.com)$/, 'Copilot'],
+      [/^(gemini|gemini\.google\.com)$/, 'Gemini'], [/^perplexity(\.ai)?$/, 'Perplexity'], [/^claude(\.ai)?$/, 'Claude'],
+      [/^facebook(\.com)?$/, 'Facebook'], [/^instagram(\.com)?$/, 'Instagram'],
+      [/^experience-sussex$/, 'Experience Sussex']].filter(function (x) { return x[0].test(f); })[0];
+    return hit ? 'We found your website through ' + hit[1] + '.' : '';
+  }
   function update() {
+    var via = found(), viaLine = via ? [via, ''] : [], viaWa = via ? via + ' ' : '';
     var dog = !!(parts.dog && parts.dog.checked);
     var lines = ['Hello Luca and Trina,', '', 'We’re thinking of staying at Elderflower Lodge and would love a price for booking with you direct.', '',
-      'Arriving: ' + words(ci.value), 'Leaving: ' + words(co.value), 'Guests: ' + party(dog), '',
-      'Are these dates free?', '', 'Many thanks,', '[your name]', ''];
+      'Arriving: ' + words(ci.value), 'Leaving: ' + words(co.value), 'Guests: ' + party(dog), ''].concat(viaLine, [
+      'Are these dates free?', '', 'Many thanks,', '[your name]', '']);
     var asking = mail('Elderflower Lodge: a price for our dates', lines);
     var askingWa = 'Hello Luca and Trina! We’d love a price for Elderflower Lodge, arriving ' + words(ci.value) + ' and leaving ' +
-      words(co.value) + ', ' + party(dog) + '. Are these dates free?';
+      words(co.value) + ', ' + party(dog) + '. ' + viaWa + 'Are these dates free?';
     if (ask) ask.setAttribute('href', asking);
     if (!box) return;
     box.hidden = !(ci.value && co.value);
@@ -733,12 +747,12 @@ if (window.fetch) fetch('nights.json', { cache: 'no-cache' }).then(function (r) 
     parts.req.setAttribute('href', mail('Booking request: Elderflower Lodge, ' + short(q.from) + ' to ' + short(q.to), [
       'Hello Luca and Trina,', '', 'We’d love to stay at Elderflower Lodge and book with you direct.', '',
       'Arriving: ' + words(ci.value), 'Leaving: ' + words(co.value), 'That’s ' + q.n + ' nights for ' + party(dog) + '.',
-      'Your website showed ' + money(q.total) + ' for the stay.', '',
+      'Your website showed ' + money(q.total) + ' for the stay.', ''].concat(viaLine, [
       'Are these dates free?', '',
-      'Many thanks,', '[your name]', '[your phone number]', '']));
+      'Many thanks,', '[your name]', '[your phone number]', ''])));
     if (parts.wa) parts.wa.setAttribute('href', whatsapp('Hello Luca and Trina! We’d love to stay at Elderflower Lodge, arriving ' +
       words(ci.value) + ' and leaving ' + words(co.value) + ': ' + q.n + ' nights for ' + party(dog) + '. Your website showed ' +
-      money(q.total) + ' for the stay. Are these dates free?'));
+      money(q.total) + ' for the stay. ' + viaWa + 'Are these dates free?'));
   }
   [ci, co, ad].forEach(function (el) { el.addEventListener('change', update); el.addEventListener('input', update); });
   if (parts.dog) parts.dog.addEventListener('change', update);

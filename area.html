@@ -16,6 +16,25 @@
 <link rel="preload" href="fonts/cormorant-garamond-latin-300-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/jost-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css?v=027f566d">
+<script>/* Where the visitor came from (fix-only). The old addresses (/booking, /foschini-nursery) send people here with the true
+   source in the link, because a forward would otherwise name itself. When an external referrer or source tag is present,
+   this hands it to GoatCounter and tidies the address bar; when neither exists, today's /booking or /foschini-nursery
+   referrer stays so unattributed old-address visits keep that clue without adding any event counter.
+   30 Dec 2026: on both pages. The way to the area guide and back named our own page as the source, so our links between the
+   two carry the source the same way (hh_from). Nothing is stored on the device: it sits in the link, and after that in this
+   page's own history entry, so a reload keeps it. site.js names it in the drafted request when it is a place we know. */
+(function(){var s=location.search,get=function(n){var m=s.match(new RegExp("[?&]"+n+"=([^&]*)"));try{return m?decodeURIComponent(m[1].replace(/\+/g," ")).trim():""}catch(e){return""}},
+old=get("hh_old"),ref=get("hh_from"),tag=get("utm_source")||get("ref")||get("src")||get("source"),was=(history.state||{}).hh_from,
+own=function(u){return u.indexOf(location.origin+"/")===0};
+if(old){window.HH_OLD=old==="booking"||old==="foschini-nursery"?old:"";
+if(!/^(https?|android-app):\/\//.test(ref))ref="";
+if(ref||tag)window.goatcounter={referrer:ref}}
+var from=window.HH_FROM=tag||ref||was||(old?"":document.referrer);
+if(old||ref){s=s.replace(/([?&])hh_(old|from)=[^&]*/g,"$1").replace(/&+/g,"&").replace("?&","?").replace(/[?&]$/,"");
+try{history.replaceState(Object.assign({},history.state,{hh_from:from}),"",location.pathname+s+location.hash)}catch(e){}}
+if(from&&!own(from))document.addEventListener("DOMContentLoaded",function(){
+document.querySelectorAll('a[href^="area.html"],a[href^="index.html"]').forEach(function(a){
+a.setAttribute("href",a.getAttribute("href").replace(/^(\w+\.html)(?=#|$)/,"$1?hh_from="+encodeURIComponent(from.split(/[?#]/)[0])))})})})()</script>
 <script data-goatcounter="https://valoth.goatcounter.com/count" async src="https://gc.zgo.at/count.v5.js" crossorigin="anonymous" integrity="sha384-atnOLvQb9t+jTSipvd75X2yginT4PjVbqDdlJAmxMm+wYElFmeR6EmLP5bYeoRVQ"></script>
 </head>
 <body>
